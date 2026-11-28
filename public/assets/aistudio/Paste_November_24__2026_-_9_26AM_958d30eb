@@ -1,0 +1,1268 @@
+# EMPOWER EDUCARE — COMPLETE DIGITAL BUSINESS ECOSYSTEM
+# PHASE 2 — CENTRAL COURSE MANAGEMENT + CMS
+## IMPLEMENTATION MASTER PROMPT
+
+**MODE: CONTROLLED IMPLEMENTATION — EXISTING PROJECT CONTINUATION**
+
+**Project:** Empower Educare India Pvt. Ltd.  
+**Environment:** Existing Google AI Studio project  
+**Primary Objective:** Centralized Course Management, Course Database, Course Content Management, Media Management and Public Website CMS.
+
+---
+
+# 1. PRIMARY IMPLEMENTATION DIRECTIVE
+
+Begin PHASE 2 of the Empower Educare Complete Digital Business Ecosystem.
+
+Phase 1 — ADMIN A1.5 has implemented the Protected Master Admin Dashboard, authentication, MFA, RBAC, administrator management, sessions and immutable audit logs.
+
+Now implement a complete centralized Course Management System and CMS.
+
+The system must allow authorized administrators to manage all existing and future courses through the Admin Dashboard without manually editing source code.
+
+### Non-negotiable architecture rules
+
+1. Continue in the existing Google AI Studio project.
+2. Do not create a new project or restart the application.
+3. Preserve all working A1.5 functionality.
+4. Preserve the existing React, TypeScript, Fastify, PostgreSQL and Drizzle architecture.
+5. PostgreSQL remains the sole authoritative business database.
+6. Do not replace PostgreSQL with Firebase Firestore.
+7. Reuse existing authentication, sessions, RBAC, audit logging and database infrastructure.
+8. Do not duplicate existing administrator, role, permission or audit tables.
+9. Do not fabricate course fees, syllabus, durations, policies, outcomes or learning content.
+10. Preserve existing public website routes and functionality.
+11. Do not introduce unnecessary dependencies or microservices.
+12. Implement real database-backed functionality, not decorative or mock interfaces.
+
+**The goal is a functional administrative Course Management System, not merely a course catalogue UI.**
+
+---
+
+# 2. PHASE 2 IMPLEMENTATION OBJECTIVES
+
+Implement the following components:
+
+1. Central Course Master Database.
+2. Existing 20 Official Courses Integration.
+3. Complete Course Creation and Editing.
+4. Course Pricing and Commercial Management.
+5. Course Duration and Access Validity Management.
+6. Syllabus and Learning Content Editor.
+7. Course Media and Study Material Management.
+8. Course Publishing and Version Management.
+9. Public Website Course Catalogue Integration.
+10. Website CMS Foundation.
+11. Course Manager Role and Granular Permissions.
+12. Course Change Audit History.
+
+All modules must work through the existing protected Admin Dashboard.
+
+---
+
+# 3. PRE-IMPLEMENTATION INSPECTION
+
+Before implementation, inspect the existing repository.
+
+Specifically inspect:
+
+### Frontend
+
+- `src/App.tsx`
+- `src/admin/`
+- Existing AdminLayout and navigation.
+- Existing Admin API service.
+- Existing authentication and permission context.
+- Existing Public Website pages.
+- Existing Course Master files.
+- Existing course listing and detail components.
+- Existing course service.
+- Existing course-related types.
+- Existing assets and image handling.
+
+### Backend
+
+- `server/app.ts`
+- `server/db/schema/`
+- `server/db/migrations/`
+- `server/admin/adminRepository.ts`
+- Existing authentication and RBAC implementation.
+- Existing audit service.
+- Existing admin routes.
+- Existing database transaction helpers.
+- Existing environment configuration.
+
+### Existing course foundation
+
+Inspect and preserve the existing central course catalogue:
+
+- `src/types/courseMaster.ts`
+- `src/data/courseMaster.ts`
+- `src/services/courseService.ts`
+
+Confirm the existing 20 official course records, IDs, names, canonical slugs and ordering.
+
+Do not create duplicate course masters.
+
+### Implementation map
+
+Identify:
+
+- Existing reusable files.
+- Files that need modification.
+- New files required.
+- Required database migrations.
+- API endpoints.
+- Frontend screens.
+- Permission identifiers.
+- Test requirements.
+
+Proceed with implementation after this focused inspection.
+
+Do not stop for another comprehensive project-wide audit.
+
+---
+
+# 4. CENTRAL COURSE MASTER DATABASE
+
+Create a PostgreSQL-backed central course management foundation.
+
+The database must become the authoritative source for course information.
+
+The public website and Admin Dashboard must consume the same central course data through backend APIs.
+
+### 4.1 Existing 20 official courses
+
+Integrate the existing 20 official courses into PostgreSQL.
+
+Preserve:
+
+- Existing course names.
+- Existing course IDs.
+- Existing canonical slugs.
+- Existing course ordering.
+- Existing verified content.
+- Existing approved course policies.
+- Existing verified commercial information.
+
+Do not change course identity during migration.
+
+Use the existing identifiers:
+
+`EE-MASTER-01` through `EE-MASTER-20`
+
+Preserve the existing canonical slugs wherever possible.
+
+### 4.2 Course data integrity
+
+The database must support:
+
+- Unique course IDs.
+- Unique canonical slugs.
+- Course categories.
+- Course status.
+- Course display order.
+- Creation and update timestamps.
+- Created-by and updated-by administrator references.
+- Published version reference.
+- Draft version reference where applicable.
+
+Use appropriate PostgreSQL constraints and indexes.
+
+### 4.3 Initial migration
+
+Create a deterministic, repeatable and safe migration/seeding strategy.
+
+Requirements:
+
+- Existing course records must not be duplicated.
+- Existing IDs must remain stable.
+- Existing slugs must remain stable.
+- Verified data must be preserved.
+- Unverified fields must remain explicitly incomplete.
+- Seed execution must be safe against accidental duplicate insertion.
+- Do not overwrite administrator edits during repeated seed execution.
+
+Create an import report identifying records successfully migrated and fields requiring future content entry.
+
+---
+
+# 5. COMPLETE COURSE MANAGEMENT MODULE
+
+Add a dedicated Admin Dashboard section:
+
+`/admin/courses`
+
+Sidebar navigation:
+
+- Course Overview
+- All Courses
+- Add New Course
+- Categories
+- Course Pricing
+- Syllabus Manager
+- Media Library
+- Course History
+- Website CMS
+
+### 5.1 Course listing
+
+Display all courses in a searchable and filterable table.
+
+Fields:
+
+- Course ID
+- Course Name
+- Category
+- Course Type
+- Online Fee
+- Classroom Fee
+- Duration
+- Status
+- Published/Unpublished
+- Last Updated
+
+Features:
+
+- Search.
+- Category filter.
+- Status filter.
+- Published/draft filter.
+- Sorting.
+- Pagination.
+- Course detail view.
+- Edit action.
+- Duplicate action.
+- Archive action.
+
+All records must come from real backend APIs.
+
+### 5.2 Create new course
+
+Implement a complete new-course creation workflow.
+
+Required fields:
+
+- Course name.
+- Unique course code/ID.
+- Canonical slug.
+- Category.
+- Short description.
+- Full description.
+- Course type.
+- Display order.
+- Thumbnail.
+- Course status.
+
+Optional fields must remain optional.
+
+Do not force administrators to enter unverified or unavailable information.
+
+Validate all inputs on the backend using Zod.
+
+Check slug and course ID uniqueness.
+
+A new course should initially be created as a draft.
+
+It must not automatically appear on the public website before authorized publication.
+
+### 5.3 Edit existing course
+
+Allow authorized administrators to modify:
+
+- Course name.
+- Description.
+- Category.
+- Course type.
+- Thumbnail.
+- Banner.
+- Display order.
+- Course highlights.
+- Eligibility.
+- Target audience.
+- Course status.
+- SEO information.
+- Supported commercial details.
+- Syllabus content.
+
+Preserve the stable course ID.
+
+Slug changes must follow a safe policy.
+
+If a published slug is changed, preserve a redirect/alias mapping where supported. Do not silently break existing course links.
+
+### 5.4 Duplicate course
+
+Allow an authorized administrator to duplicate an existing course as a new draft.
+
+Rules:
+
+- Generate a new unique course identity.
+- Generate a unique slug.
+- Copy only approved course content.
+- Never copy student enrolments, payments, certificates or historical financial records.
+- Do not automatically publish the duplicate.
+
+---
+
+# 6. COURSE PRICING AND COMMERCIAL MANAGEMENT
+
+Create a dedicated pricing management interface.
+
+Administrators with the appropriate permission must be able to modify commercial information.
+
+### 6.1 Pricing fields
+
+Support:
+
+- Online course fee.
+- Classroom training fee.
+- Combined course fee where applicable.
+- Original/list price.
+- Promotional price.
+- Scholarship discount.
+- Discount validity period.
+- Installment configuration where applicable.
+- Currency.
+- Tax configuration where supported.
+
+Do not assume every course has all pricing types.
+
+Do not automatically apply a discount to an already enrolled student.
+
+### 6.2 Price history
+
+Every price change must preserve:
+
+- Previous price.
+- New price.
+- Change timestamp.
+- Changed by.
+- Effective date.
+- Reason for change.
+- Applicable pricing type.
+
+Never overwrite the only historical record of a previous price.
+
+### 6.3 Existing student protection
+
+This requirement is critical.
+
+A course price change must not automatically change:
+
+- Existing student purchase price.
+- Existing admission fee agreement.
+- Existing installment schedule.
+- Existing outstanding balance.
+- Existing payment history.
+- Existing course access entitlement.
+
+When student enrolment and payment modules are introduced, their commercial records must preserve the agreed price snapshot at the time of admission/purchase.
+
+Do not create an incomplete student or finance implementation during this phase merely to demonstrate this behavior.
+
+### 6.4 Pricing publication
+
+Allow administrators to save pricing changes as drafts where appropriate.
+
+Only published commercial changes should be reflected on public course pages.
+
+Do not expose unpublished pricing changes to anonymous visitors.
+
+---
+
+# 7. COURSE DURATION AND ACCESS VALIDITY
+
+Support separate fields for:
+
+- Academic course duration.
+- Total online access duration.
+- Additional access period.
+- Classroom training duration.
+- Batch duration where applicable.
+- Course validity policy.
+- Access expiry policy.
+
+Example:
+
+A course may have:
+
+- Academic Duration: 12 Months.
+- Additional Online Access: 6 Months.
+- Total Online Access: 18 Months.
+
+Do not calculate or display these values incorrectly.
+
+Keep academic duration and digital access validity separate.
+
+Changing course duration must not automatically alter existing students' previously granted access.
+
+---
+
+# 8. SYLLABUS AND LEARNING CONTENT MANAGEMENT
+
+Create a complete Syllabus Manager.
+
+The editor must support structured syllabus information.
+
+### 8.1 Course content structure
+
+Support:
+
+- Course overview.
+- Learning objectives.
+- Eligibility.
+- Target audience.
+- Module groups.
+- Module titles.
+- Topic lists.
+- Practical exercises.
+- Assignments.
+- Projects.
+- AI integration.
+- Learning outcomes.
+- Career preparation.
+- Assessment details.
+- Frequently asked questions.
+- Certification policy.
+
+### 8.2 Module editor
+
+Administrators must be able to:
+
+- Add modules.
+- Edit modules.
+- Delete draft modules.
+- Reorder modules.
+- Add topics.
+- Edit topics.
+- Delete topics.
+- Reorder topics.
+- Add practical assignments.
+- Add projects.
+- Add module-specific learning outcomes.
+
+Use structured data instead of storing the entire syllabus as an unstructured text blob.
+
+Support safe draft saving and validation.
+
+### 8.3 Source content integrity
+
+Existing verified course content is authoritative.
+
+For the initial migration:
+
+- Preserve verified CAE course content.
+- Preserve verified TallyPrime Ultimate course content.
+- Preserve the official 20-course order.
+- Keep incomplete course content marked as incomplete.
+- Do not generate invented syllabus content for the remaining courses.
+- Do not invent module names, fees, durations, policies or career claims.
+- Allow authorized administrators to add verified syllabus content later.
+
+A course must not be marked fully verified merely because its name and description exist.
+
+Use explicit content completeness indicators.
+
+### 8.4 Content preview
+
+Provide a preview showing how syllabus content will appear on the public course detail page.
+
+Preview must not publish the draft.
+
+---
+
+# 9. COURSE MEDIA AND STUDY MATERIAL MANAGEMENT
+
+Implement a controlled media management foundation.
+
+Support:
+
+- Course thumbnail.
+- Course banner.
+- Course gallery.
+- Module resources.
+- PDF references.
+- E-book references.
+- Video references.
+- Assignment attachments.
+- Project resource references.
+
+### 9.1 Storage architecture
+
+Design a provider-independent storage abstraction.
+
+Do not assume Google Drive or local application storage is suitable for all production media.
+
+Media metadata should be managed through PostgreSQL.
+
+Store safe metadata such as:
+
+- File name.
+- MIME type.
+- File size.
+- Storage provider.
+- Storage object key.
+- Course association.
+- Module association.
+- Uploading administrator.
+- Creation timestamp.
+- Access classification.
+
+Never store private service credentials in frontend code.
+
+### 9.2 Study material access policy
+
+Preserve the existing Empower Educare policy:
+
+- Enrolled students access entitled study materials through view-only interfaces.
+- Do not expose public master Google Drive links.
+- Do not make protected study material publicly downloadable.
+- Access must be entitlement and validity restricted.
+- White-label study materials are restricted to authorized institute partners and B2B customers.
+- White-label functionality is not a general public feature.
+
+Do not implement a student portal or complete LMS in this phase.
+
+### 9.3 Current media limitations
+
+If no production object-storage provider is configured:
+
+- Implement the metadata and provider abstraction.
+- Clearly show storage as unconfigured.
+- Do not claim actual file upload or streaming works.
+- Do not use fake URLs or fake upload success messages.
+
+---
+
+# 10. COURSE VERSIONING AND PUBLISHING WORKFLOW
+
+Implement a reliable draft and publication model.
+
+Suggested course states:
+
+- draft
+- published
+- unpublished
+- archived
+- discontinued
+
+### 10.1 Draft workflow
+
+Administrators can:
+
+- Create drafts.
+- Edit drafts.
+- Preview drafts.
+- Save changes.
+- Submit for authorized publication where applicable.
+
+### 10.2 Publish workflow
+
+Only users with the appropriate permission may publish.
+
+Before publication, validate:
+
+- Course name.
+- Unique slug.
+- Required public description.
+- Category.
+- Published pricing where required.
+- Course content completeness requirements.
+- Valid media references.
+- SEO fields where applicable.
+
+Allow partial syllabus content where explicitly permitted, but never label it fully verified.
+
+### 10.3 Version history
+
+Maintain historical versions of published course content.
+
+Each version must preserve:
+
+- Version number.
+- Course identity.
+- Content snapshot.
+- Changed by.
+- Change timestamp.
+- Publication timestamp.
+- Change summary.
+- Publication status.
+
+Allow authorized administrators to inspect previous versions.
+
+Where safe, allow restoration by creating a new version based on an older snapshot.
+
+Never silently overwrite published history.
+
+### 10.4 Deletion policy
+
+Do not offer unrestricted permanent course deletion.
+
+Use:
+
+- Archive.
+- Discontinue.
+- Unpublish.
+
+Permanent deletion should be restricted to eligible draft records with no dependent references and require strong authorization.
+
+If historical or transactional references exist, prevent hard deletion.
+
+---
+
+# 11. PUBLIC WEBSITE COURSE INTEGRATION
+
+The Public Website must consume the central course database through backend APIs.
+
+Existing routes must continue working:
+
+- `/`
+- `/courses`
+- `/courses/:slug`
+- `/about`
+- `/founder`
+- `/admissions`
+- `/contact`
+
+Do not break existing website functionality.
+
+### 11.1 Course catalogue
+
+The public `/courses` page should display published courses only.
+
+Support:
+
+- Course search.
+- Course category filtering.
+- Course detail links.
+- Correct published pricing.
+- Correct course duration.
+- Course thumbnails.
+- Featured course display where authorized.
+
+Preserve the official ordering unless an authorized administrator changes display order.
+
+### 11.2 Course detail page
+
+Display published information:
+
+- Course name.
+- Description.
+- Pricing.
+- Academic duration.
+- Online access duration.
+- Eligibility.
+- Learning outcomes.
+- Syllabus.
+- Projects and practicals.
+- Career preparation.
+- FAQs.
+- Admission/enquiry CTA.
+
+Only display fields that are actually available and verified.
+
+Do not show empty sections as fabricated content.
+
+### 11.3 Publication behavior
+
+When an authorized administrator publishes a course update:
+
+- Public course catalogue should reflect the published data.
+- Public course detail page should reflect the published version.
+- Draft content must remain private.
+- Unpublished courses must not appear in public listings.
+- Archived and discontinued courses must not appear as active offerings.
+
+Use appropriate caching and invalidation rules.
+
+Do not allow stale cached pricing to remain visible after a published price change beyond the defined cache policy.
+
+### 11.4 SEO
+
+Implement the course SEO foundation:
+
+- Unique page title.
+- Meta description.
+- Canonical URL.
+- Open Graph metadata.
+- Course structured data where accurate and applicable.
+- Proper handling of unpublished pages.
+- Correct page status and indexing rules.
+
+Do not create fake reviews, ratings or accreditation claims.
+
+---
+
+# 12. WEBSITE CMS FOUNDATION
+
+Implement a centralized CMS for editable public website content.
+
+Add Admin navigation:
+
+`/admin/cms`
+
+The CMS should support managed website content without requiring source-code edits.
+
+### 12.1 CMS content types
+
+At minimum support:
+
+**Homepage**
+- Hero headline.
+- Hero subtitle.
+- Primary CTA.
+- Secondary CTA.
+- Announcement strip.
+- Featured course selection.
+- Trust indicators.
+- Homepage sections.
+
+**About**
+- Institute introduction.
+- History.
+- Mission.
+- Vision.
+- Core values.
+
+**Founder**
+- Founder profile content.
+- Professional biography.
+- Approved achievements.
+- Approved publications.
+
+**Contact**
+- Official contact information.
+- Address.
+- Phone.
+- Email.
+- WhatsApp details.
+- Map/embed configuration where approved.
+
+**Global website content**
+- Header.
+- Footer.
+- Navigation labels.
+- Contact CTA.
+- Announcement messages.
+- Social media links.
+
+### 12.2 CMS editing features
+
+Support:
+
+- Draft editing.
+- Preview.
+- Publish.
+- Unpublish where applicable.
+- Version history.
+- Changed-by information.
+- Publication timestamps.
+
+### 12.3 Content safeguards
+
+- Validate all content server-side.
+- Sanitize rich text.
+- Prevent unsafe HTML and script injection.
+- Restrict editable fields by permission.
+- Do not allow arbitrary JavaScript injection.
+- Do not allow unauthorized external embeds.
+- Preserve approved institutional identity and verified factual claims.
+
+Do not invent founder achievements, institute awards, ratings or accreditation details.
+
+### 12.4 CMS architecture
+
+Use a structured content model rather than a single unrestricted HTML blob.
+
+Separate:
+
+- Page metadata.
+- Section content.
+- Section ordering.
+- Publication status.
+- Version history.
+
+Ensure the public website reads published CMS content only.
+
+---
+
+# 13. COURSE MANAGER ROLE AND PERMISSIONS
+
+Integrate with the existing seven-role RBAC architecture.
+
+Existing roles must remain intact:
+
+- OWNER
+- SUPER_ADMIN
+- ADMIN
+- CONTENT_MANAGER
+- COURSE_MANAGER
+- ENQUIRY_MANAGER
+- VIEWER
+
+Use the existing COURSE_MANAGER role.
+
+Define granular course and CMS permissions.
+
+Suggested permission identifiers:
+
+- courses.view
+- courses.create
+- courses.update
+- courses.archive
+- courses.publish
+- courses.pricing.view
+- courses.pricing.manage
+- courses.syllabus.manage
+- courses.media.manage
+- courses.history.view
+- cms.view
+- cms.update
+- cms.publish
+- cms.history.view
+
+These identifiers are proposed additions, not permission names to assume already exist.
+
+Before implementation:
+
+1. Inspect the current permission catalogue.
+2. Add only missing identifiers.
+3. Use deterministic migration/seeding.
+4. Preserve existing role mappings unless a specifically approved change is required.
+5. Do not automatically grant high-risk permissions to every administrator.
+6. Keep publication and pricing permissions separately controllable.
+
+OWNER retains ultimate governance authority.
+
+Every backend operation must enforce RBAC independently.
+
+Frontend button visibility is not authorization.
+
+---
+
+# 14. BACKEND API REQUIREMENTS
+
+Implement versioned APIs following existing conventions.
+
+Suggested resource groups:
+
+### Courses
+
+- GET `/api/v1/admin/courses`
+- POST `/api/v1/admin/courses`
+- GET `/api/v1/admin/courses/:courseId`
+- PATCH `/api/v1/admin/courses/:courseId`
+- POST `/api/v1/admin/courses/:courseId/duplicate`
+- POST `/api/v1/admin/courses/:courseId/archive`
+- POST `/api/v1/admin/courses/:courseId/unpublish`
+- POST `/api/v1/admin/courses/:courseId/publish`
+
+### Categories
+
+- GET `/api/v1/admin/course-categories`
+- POST `/api/v1/admin/course-categories`
+- PATCH `/api/v1/admin/course-categories/:categoryId`
+
+### Pricing
+
+- GET `/api/v1/admin/courses/:courseId/pricing`
+- PUT `/api/v1/admin/courses/:courseId/pricing`
+- GET `/api/v1/admin/courses/:courseId/pricing/history`
+
+### Syllabus
+
+- GET `/api/v1/admin/courses/:courseId/syllabus`
+- PUT `/api/v1/admin/courses/:courseId/syllabus`
+- GET `/api/v1/admin/courses/:courseId/syllabus/preview`
+
+### Course history
+
+- GET `/api/v1/admin/courses/:courseId/versions`
+- GET `/api/v1/admin/courses/:courseId/versions/:versionId`
+- POST `/api/v1/admin/courses/:courseId/versions/:versionId/restore`
+
+### Media
+
+- GET `/api/v1/admin/media`
+- POST `/api/v1/admin/media/metadata`
+- GET `/api/v1/admin/media/:mediaId`
+
+Only implement real upload endpoints when a valid storage provider and secure upload architecture are available.
+
+### Public APIs
+
+- GET `/api/v1/public/courses`
+- GET `/api/v1/public/courses/:slug`
+- GET `/api/v1/public/cms/pages/:slug`
+
+### CMS
+
+- GET `/api/v1/admin/cms/pages`
+- GET `/api/v1/admin/cms/pages/:pageId`
+- PUT `/api/v1/admin/cms/pages/:pageId`
+- POST `/api/v1/admin/cms/pages/:pageId/publish`
+- POST `/api/v1/admin/cms/pages/:pageId/unpublish`
+- GET `/api/v1/admin/cms/pages/:pageId/versions`
+
+These are target API contracts. Adapt naming to existing project conventions where justified.
+
+All endpoints must implement:
+
+- Authentication.
+- Server-side RBAC.
+- Zod validation.
+- Safe response schemas.
+- Parameterized queries.
+- Pagination limits.
+- Transactional mutations.
+- CSRF and exact Origin protection for mutations.
+- Rate limiting.
+- Critical audit logging.
+- Appropriate cache headers.
+
+Do not trust frontend-supplied role, user identity or permission values.
+
+---
+
+# 15. AUDIT LOGGING
+
+Use the existing immutable audit logging infrastructure.
+
+Record appropriate events for:
+
+- Course created.
+- Course updated.
+- Course duplicated.
+- Course archived.
+- Course unpublished.
+- Course published.
+- Price changed.
+- Syllabus updated.
+- Course version restored.
+- Media metadata created.
+- CMS content updated.
+- CMS page published.
+- CMS page unpublished.
+- Category modified.
+
+Use safe metadata.
+
+Do not store:
+
+- Private credentials.
+- Session tokens.
+- Firebase tokens.
+- MFA secrets.
+- Recovery codes.
+- Unnecessary personal information.
+- Large full-file contents.
+
+Maintain append-only behavior.
+
+Do not provide audit-log edit/delete functionality.
+
+---
+
+# 16. DATA INTEGRITY AND TRANSACTIONAL REQUIREMENTS
+
+All important operations must preserve consistency.
+
+Examples:
+
+### Course creation
+
+Course record and initial draft version must be created consistently.
+
+### Course publication
+
+Published version, publication status and corresponding audit record must be transactionally consistent.
+
+### Pricing update
+
+Pricing record, price history and audit event must be transactionally consistent.
+
+### Syllabus update
+
+Structured syllabus update, draft version and audit record must be consistent.
+
+### Course archival
+
+Archival status and audit event must be consistent.
+
+### CMS publication
+
+Published CMS version, publication status and audit record must be consistent.
+
+Use database constraints, unique indexes, foreign keys and transactions appropriately.
+
+Prevent lost updates with optimistic concurrency/version checks where appropriate.
+
+Do not use unsafe read-modify-write logic without concurrency protection.
+
+---
+
+# 17. FRONTEND IMPLEMENTATION
+
+Create a professional Course Management experience inside the existing Admin Dashboard.
+
+### Course Overview
+
+Display real metrics:
+
+- Total courses.
+- Published courses.
+- Draft courses.
+- Archived courses.
+- Courses requiring content completion.
+- Recently updated courses.
+
+### All Courses
+
+Create a functional table with search, filters, sorting and pagination.
+
+### Course Editor
+
+Use a clear multi-section editor:
+
+1. Basic Information.
+2. Description and Highlights.
+3. Pricing.
+4. Duration and Access.
+5. Syllabus.
+6. Practical and Projects.
+7. Media.
+8. SEO.
+9. Publishing.
+
+Support save draft and preview.
+
+### CMS Editor
+
+Provide structured page and section editing.
+
+### Common UI requirements
+
+- Responsive layout.
+- Loading states.
+- Error states.
+- Empty states.
+- Validation messages.
+- Save confirmation.
+- Publish confirmation.
+- Unsaved-changes warning.
+- Permission-based action visibility.
+- Keyboard accessibility.
+
+Never show a success message before the backend confirms success.
+
+---
+
+# 18. TESTING REQUIREMENTS
+
+Add comprehensive tests for this phase.
+
+### Database and migration tests
+
+- Course migration is safe.
+- Existing IDs are preserved.
+- Duplicate course IDs are rejected.
+- Duplicate slugs are rejected.
+- Repeated seeding does not duplicate courses.
+- Unverified course fields remain incomplete.
+
+### Course API tests
+
+- Authorized listing.
+- Unauthorized listing.
+- Course creation.
+- Duplicate course prevention.
+- Course update.
+- Draft publication.
+- Unpublish.
+- Archive.
+- Unauthorized price modification.
+- Price history preservation.
+- Syllabus updates.
+- Version restoration.
+- Lasting course identity.
+- Slug conflict handling.
+
+### Security tests
+
+- RBAC enforcement.
+- CSRF protection.
+- Exact Origin validation.
+- Input validation.
+- XSS sanitization.
+- Audit log creation.
+- Audit immutability.
+- No unauthorized hard deletion.
+- No exposure of private media references.
+- No draft leakage through public APIs.
+
+### CMS tests
+
+- CMS page creation/update.
+- Draft visibility.
+- Publication behavior.
+- Unauthorized publication.
+- CMS version history.
+- Sanitization.
+- Public API only returns published content.
+
+### Frontend tests
+
+- Course listing.
+- Search and filters.
+- Create course.
+- Edit course.
+- Pricing editor.
+- Syllabus editor.
+- Draft preview.
+- Publish confirmation.
+- Archive confirmation.
+- Permission-based UI.
+- CMS editing and preview.
+
+### Required checks
+
+Run:
+
+- Frontend TypeScript check.
+- Backend strict TypeScript check.
+- Automated test suite.
+- Production frontend build.
+- Backend build.
+- API smoke tests.
+- Migration validation.
+- Relevant security regression tests.
+
+Do not claim live PostgreSQL, Firebase or object-storage verification unless actually performed.
+
+Do not weaken tests or compiler settings to make checks pass.
+
+---
+
+# 19. IMPLEMENTATION BOUNDARIES
+
+Explicitly OUT OF SCOPE:
+
+- Complete CRM.
+- Lead management.
+- Admissions processing.
+- Student management.
+- Finance and accounting.
+- HR and payroll.
+- Faculty management.
+- Batch and attendance.
+- Complete Student Portal.
+- Complete LMS.
+- Assessments and certificates.
+- Partner Portal.
+- White-label partner operations.
+- AI Tutor.
+- AI automation.
+- Advanced analytics.
+- Production deployment migration.
+
+These modules will be implemented in subsequent phases.
+
+Do not create fake placeholder modules.
+
+---
+
+# 20. COMPLETION REPORT
+
+After implementation, provide a detailed completion report.
+
+### A. Implementation summary
+
+List implemented capabilities.
+
+### B. Database changes
+
+List all new and modified tables, indexes, constraints and migrations.
+
+### C. File changes
+
+List every new and modified file with its purpose.
+
+### D. Course migration report
+
+Report:
+
+- Number of official courses imported.
+- IDs preserved.
+- Slugs preserved.
+- Verified content preserved.
+- Incomplete content identified.
+- Any migration conflicts.
+
+### E. API report
+
+List endpoints, methods, permissions and functionality.
+
+### F. Admin UI report
+
+List implemented screens and working features.
+
+### G. Public Website report
+
+Explain how the catalogue and detail pages now consume published PostgreSQL course data.
+
+### H. CMS report
+
+List supported pages, section types and publishing capabilities.
+
+### I. Security report
+
+Confirm RBAC, audit logging, CSRF, Origin protection, input validation and deletion safeguards.
+
+### J. Test report
+
+Provide actual test counts and results.
+
+### K. Infrastructure report
+
+Clearly separate:
+
+- Code implementation verified.
+- Mocked tests passed.
+- Live PostgreSQL verified.
+- Live storage provider verified.
+- Production deployment verified.
+
+Do not claim unverified capabilities.
+
+### L. Phase completion declaration
+
+Use:
+
+- COMPLETE.
+- PARTIALLY COMPLETE.
+- BLOCKED.
+
+Explain any remaining dependency.
+
+---
+
+# 21. FINAL EXECUTION INSTRUCTION
+
+Start PHASE 2 — CENTRAL COURSE MANAGEMENT + CMS implementation in the existing Empower Educare project.
+
+Build a robust, database-driven system that gives authorized administrators full control over existing and future courses.
+
+The administrator must be able to create courses, edit courses, modify prices, update durations, manage syllabus content, control publication, archive courses and manage website content without editing application source code.
+
+Preserve existing course identity, verified content, student commercial integrity and website functionality.
+
+Do not fabricate missing course information.
+
+Do not replace PostgreSQL with Firestore.
+
+Do not expand into unrelated business modules.
+
+Maintain backward compatibility, security, transactional integrity and professional implementation standards.
+
+**BEGIN PHASE 2 IMPLEMENTATION NOW.**

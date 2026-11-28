@@ -1,0 +1,928 @@
+# EMPOWER EDUCARE — COMPLETE DIGITAL BUSINESS ECOSYSTEM
+# PHASE 1 — ADMIN A1.5
+# PROTECTED MASTER ADMIN DASHBOARD IMPLEMENTATION
+
+**MODE: CONTROLLED IMPLEMENTATION — EXISTING PROJECT CONTINUATION**
+
+**Project:** Empower Educare India Pvt. Ltd.  
+**Product:** Empower Educare Complete Digital Business Ecosystem  
+**Implementation Environment:** Existing Google AI Studio project  
+**Architecture:** React + TypeScript + Node.js 22 + Fastify 5 + PostgreSQL + Drizzle ORM
+
+---
+
+## 1. IMPLEMENTATION DIRECTIVE
+
+We are now beginning PHASE 1 — ADMIN A1.5.
+
+Implement a secure, production-oriented Master Admin Dashboard by extending the existing repository.
+
+This is an implementation task, not a new-project creation task.
+
+### Mandatory instructions
+
+1. Continue inside the existing Google AI Studio project.
+2. Do not create a new project or restart the application.
+3. Preserve all working frontend and backend functionality.
+4. Preserve the existing React, TypeScript, Vite, Fastify and PostgreSQL architecture.
+5. PostgreSQL must remain the authoritative business database.
+6. Do not replace PostgreSQL with Firebase Firestore.
+7. Firebase Authentication is used for identity verification; backend-managed PostgreSQL sessions remain authoritative for application access.
+8. Reuse the existing authentication, MFA, RBAC, database and audit infrastructure wherever possible.
+9. Do not introduce unnecessary frameworks, dependencies, microservices or architectural rewrites.
+10. Do not fabricate users, permissions, audit records, database responses or successful authentication states.
+11. Never expose secrets, Firebase credentials, session tokens, MFA secrets or sensitive environment variables in the frontend.
+12. Do not weaken existing security controls to make the dashboard easier to implement.
+
+**Important:** Implement only the scope defined in this phase. Do not begin unrelated modules or perform a comprehensive project-wide audit.
+
+---
+
+# 2. PHASE 1 OBJECTIVES
+
+Deliver the following six components:
+
+1. Protected Master Admin Dashboard Shell
+2. Existing Authentication and MFA Integration
+3. Admin User Management
+4. Role and Permission Management
+5. Active Session Management
+6. Audit Logs Dashboard
+
+Additionally, resolve the specifically identified authentication and MFA consistency issues described in Section 8.
+
+The result must be a functional protected administrative interface connected to real backend APIs and PostgreSQL.
+
+---
+
+# 3. PRE-IMPLEMENTATION REPOSITORY INSPECTION
+
+Before editing files, inspect the existing implementation relevant to this phase.
+
+Inspect:
+
+- Existing React application entry point and routing.
+- Existing layout, navigation and component conventions.
+- Existing frontend authentication-related code.
+- Existing Fastify application registration.
+- Existing authentication routes and services.
+- Existing Firebase Admin verification.
+- Existing PostgreSQL schema and migrations.
+- Existing Drizzle database helpers.
+- Existing session management.
+- Existing MFA implementation.
+- Existing RBAC middleware and permission definitions.
+- Existing audit logging service and database protections.
+- Existing Vitest tests and configuration.
+- Existing environment variables and API configuration.
+
+Identify reusable implementations and avoid duplicating them.
+
+### Scope control
+
+Before making changes, produce a concise internal implementation map containing:
+
+- Existing files to reuse.
+- Existing files requiring modification.
+- New files required.
+- Required database migrations.
+- API endpoints to implement.
+- Tests to add or modify.
+
+Do not delete or overwrite unrelated existing files.
+
+Do not remove legacy files, unused dependencies or unrelated assets during this phase.
+
+After this focused inspection, proceed with implementation. Do not stop merely to produce another broad audit report.
+
+---
+
+# 4. PROTECTED MASTER ADMIN DASHBOARD
+
+Implement the protected administrative interface at:
+
+`/admin`
+
+The dashboard must use the existing frontend architecture and routing conventions.
+
+### 4.1 Dashboard layout
+
+Create a professional, responsive administrative interface with:
+
+**Sidebar navigation**
+
+- Dashboard
+- Admin Users
+- Roles & Permissions
+- Active Sessions
+- Audit Logs
+- Security Settings
+- Logout
+
+**Top navigation**
+
+- Empower Educare identity
+- Current authenticated administrator
+- Assigned role
+- MFA/security status where appropriate
+- Profile menu
+- Logout action
+
+**Dashboard overview**
+
+Display real backend-derived information where corresponding APIs exist:
+
+- Total administrators
+- Active administrators
+- Available roles
+- Active sessions
+- Recent security events
+- Recent administrative activities
+
+Do not generate dummy statistics.
+
+If an API is unavailable or returns an error, show a proper loading, empty or error state rather than fabricated data.
+
+### 4.2 Design requirements
+
+Use the Empower Educare visual identity:
+
+- Light Orange: `#F6A45B`
+- Blue: `#174A85`
+- Deep Navy: `#102A43`
+- White and neutral backgrounds
+
+Design characteristics:
+
+- Professional institutional appearance.
+- Clean dashboard cards.
+- Consistent spacing and typography.
+- Responsive desktop, tablet and mobile layouts.
+- Accessible forms and navigation.
+- Clear loading, success, validation and error states.
+- Confirmation dialogs for sensitive operations.
+- No unnecessary animations or decorative clutter.
+
+The dashboard must look like a professional business administration platform, not a generic unfinished template.
+
+---
+
+# 5. AUTHENTICATION AND ROUTE PROTECTION
+
+Integrate the dashboard with the existing authentication implementation.
+
+### 5.1 Authentication flow
+
+Use the existing Firebase Authentication and backend session architecture.
+
+Expected flow:
+
+1. Administrator authenticates through Firebase.
+2. Frontend obtains the Firebase ID token.
+3. Frontend submits it to the existing backend authentication endpoint.
+4. Backend verifies the token, including revocation and required identity claims.
+5. Backend creates or validates the PostgreSQL-managed administrator session.
+6. Backend sets the secure session cookie.
+7. Frontend retrieves the authenticated administrator profile through the backend.
+8. Dashboard access is granted only after successful server-side authorization.
+
+Use existing endpoints and contracts wherever possible.
+
+Do not create a second independent authentication system.
+
+### 5.2 Session security
+
+Preserve the existing session design:
+
+- Cryptographically secure opaque session tokens.
+- Only token hashes stored in PostgreSQL.
+- Secure host-only cookie configuration.
+- HttpOnly.
+- Secure in production.
+- SameSite=Lax.
+- Path=/.
+- Existing idle and absolute session expiry policies.
+- Server-side session validation.
+- Session revocation support.
+
+Do not expose session tokens to JavaScript.
+
+Do not store authentication tokens or privileged session credentials in localStorage or sessionStorage.
+
+### 5.3 Route protection
+
+Implement frontend route protection for `/admin`.
+
+Rules:
+
+- Unauthenticated users must not access protected dashboard content.
+- Authenticated but unauthorized users must receive an appropriate access-denied state.
+- Expired or revoked sessions must return the user to the authentication flow.
+- The frontend must not be the authority for permissions.
+- Every protected API must independently enforce authentication and RBAC on the server.
+- Never rely on hidden buttons or frontend role checks as the only security mechanism.
+
+### 5.4 MFA
+
+Integrate the existing mandatory MFA requirements for privileged administrator roles.
+
+Preserve the existing TOTP and recovery-code security design.
+
+Provide appropriate UI flows for:
+
+- MFA enrollment where permitted.
+- TOTP verification.
+- Recovery-code use.
+- MFA confirmation.
+- Clear failure and retry feedback.
+
+Never display an MFA secret or recovery code again after its one-time presentation.
+
+---
+
+# 6. ADMIN USER MANAGEMENT
+
+Implement a real Admin Users module backed by PostgreSQL.
+
+### 6.1 User listing
+
+Display available administrator records with appropriate fields:
+
+- Administrator name
+- Email
+- Assigned roles
+- Account status
+- MFA status
+- Last login
+- Created date
+
+Use pagination and server-side filtering.
+
+Support:
+
+- Search by name or email.
+- Filter by role.
+- Filter by account status.
+- Sort by supported fields.
+
+Do not expose sensitive internal fields, token hashes, MFA secrets or recovery-code hashes.
+
+### 6.2 User details
+
+Provide a detail view showing:
+
+- Basic administrator profile.
+- Assigned roles.
+- Account status.
+- MFA enrollment status.
+- Recent login information.
+- Relevant administrative activity where authorized.
+
+### 6.3 Administrative actions
+
+Implement only actions supported by the existing data model and authorization design:
+
+- Create administrator invitation or account through a secure supported workflow.
+- Assign or remove authorized roles.
+- Activate or deactivate an administrator.
+- Revoke an administrator's sessions.
+- View administrator details.
+
+Do not invent an invitation email provider or pretend that an invitation was sent if no delivery integration exists.
+
+If a delivery integration is not available, implement a clearly identified secure pending-invitation workflow only if the existing architecture supports it. Otherwise, report the dependency and do not fabricate completion.
+
+### 6.4 Critical account safeguards
+
+Enforce:
+
+- Deny-by-default authorization.
+- No public administrator registration.
+- No default Owner account.
+- No privilege escalation by self-service.
+- No self-assignment of OWNER or SUPER_ADMIN.
+- No unauthorized role assignment.
+- No removal or demotion of the last active OWNER.
+- No disabling the last active OWNER.
+- No silent privilege changes.
+- No unauthorized MFA reset.
+- No accidental removal of the last administrator capable of managing the system.
+
+All sensitive actions must be authorized server-side and audited.
+
+---
+
+# 7. ROLE AND PERMISSION MANAGEMENT
+
+Use the existing role and permission model.
+
+Existing roles:
+
+- OWNER
+- SUPER_ADMIN
+- ADMIN
+- CONTENT_MANAGER
+- COURSE_MANAGER
+- ENQUIRY_MANAGER
+- VIEWER
+
+Preserve existing permission identifiers and their current meanings.
+
+Do not silently rename or delete existing permissions.
+
+### 7.1 Roles interface
+
+Display:
+
+- Role name
+- Description
+- Assigned permissions
+- Number of administrators assigned
+- System-managed or custom status, if supported
+
+### 7.2 Permission matrix
+
+Create a clear permission matrix.
+
+Administrators with sufficient authority should be able to inspect role-to-permission assignments.
+
+Role modifications must:
+
+- Require the appropriate server-side permission.
+- Validate all permission identifiers.
+- Prevent unauthorized privilege escalation.
+- Preserve protected system-role constraints.
+- Be transactionally consistent.
+- Generate audit records.
+
+If custom role creation is not supported by the existing schema or governance design, do not introduce it casually. Report the limitation rather than bypassing existing controls.
+
+### 7.3 Authorization enforcement
+
+Every backend endpoint must enforce the relevant permission independently.
+
+Use the existing centralized RBAC middleware and permission definitions.
+
+No hardcoded frontend-only authorization.
+
+No fallback to allow access when permission data is missing.
+
+---
+
+# 8. ACTIVE SESSION MANAGEMENT
+
+Implement an Active Sessions interface.
+
+Display only authorized and safe session information:
+
+- Administrator identity
+- Session creation time
+- Last activity time
+- Expiry time
+- Session status
+- Relevant non-sensitive device/browser metadata, if already safely available
+
+Do not expose:
+
+- Raw session tokens
+- Session token hashes
+- Internal authentication secrets
+- Sensitive IP/device data to unauthorized users
+
+### Actions
+
+- Revoke an individual session.
+- Revoke all sessions for a selected administrator, where authorized.
+- Revoke the current session through the logout flow.
+
+Session revocation must take effect on the backend, not just hide the session in the frontend.
+
+Create appropriate audit events for administrative revocation actions.
+
+---
+
+# 9. AUDIT LOGS DASHBOARD
+
+Connect the existing append-only audit logging infrastructure to a protected read-only administrative interface.
+
+### 9.1 Audit log listing
+
+Display available audit events with:
+
+- Timestamp
+- Actor
+- Action
+- Resource type
+- Resource identifier, where safe
+- Outcome/status
+- Request correlation identifier, where safe
+
+Provide:
+
+- Pagination
+- Date-range filters
+- Actor filters
+- Action filters
+- Resource-type filters
+- Search using safe indexed fields where supported
+
+### 9.2 Audit log detail
+
+Allow authorized administrators to inspect safe event metadata.
+
+Preserve the existing metadata allowlist and secret-rejection protections.
+
+Never expose:
+
+- Passwords
+- Firebase ID tokens
+- Session tokens or hashes
+- MFA secrets
+- Recovery codes or hashes
+- Private credentials
+- Sensitive personal information unnecessarily
+
+### 9.3 Immutability
+
+Audit logs must remain append-only.
+
+The dashboard must not provide:
+
+- Edit audit log
+- Delete audit log
+- Clear audit history
+- Truncate audit history
+
+Do not weaken database-level append-only protections.
+
+The UI must clearly identify audit logs as immutable records.
+
+---
+
+# 10. REQUIRED SECURITY CORRECTIONS
+
+The existing implementation has several identified consistency risks. Resolve the following within this phase.
+
+## 10.1 MFA confirmation atomicity
+
+Current identified risk:
+
+MFA confirmation may activate MFA before session rotation and audit logging have completed. A later failure could leave an inconsistent state.
+
+Required correction:
+
+- Review the existing MFA confirmation flow.
+- Make the relevant PostgreSQL state changes transactionally consistent.
+- Ensure MFA activation, session rotation and corresponding audit event handling cannot produce a partially committed security state.
+- Ensure the transaction does not report success before all required database operations commit.
+- Preserve existing secret encryption and recovery-code security.
+
+If a necessary operation cannot participate in the same database transaction, design a safe ordering and compensating strategy. Document the exact limitation.
+
+## 10.2 Recovery-code consumption atomicity
+
+Current identified risk:
+
+A recovery-code hash may be consumed before session rotation or audit completion.
+
+Required correction:
+
+- Recovery-code verification and one-time consumption must be atomic.
+- Prevent concurrent reuse.
+- Ensure a failed authentication transaction does not silently consume a recovery code without producing the corresponding successful authentication state.
+- Preserve one-time-use semantics.
+- Audit the outcome without logging the recovery code or its hash.
+
+## 10.3 Firebase login consistency
+
+Current identified risk:
+
+Session creation, last-login update and audit insertion may occur in separate database operations.
+
+Required correction:
+
+Where database operations are involved, ensure session creation, last-login state and corresponding audit record are transactionally consistent.
+
+Do not claim a successful login if the required persistence operation fails.
+
+Firebase token verification must remain outside the database transaction where appropriate.
+
+## 10.4 TOTP replay prevention
+
+Current identified risk:
+
+The same valid TOTP time-step may potentially be replayed during the permitted validation window.
+
+Required correction:
+
+- Implement server-side replay prevention.
+- Track the last accepted TOTP time-step or an equivalent secure replay marker.
+- Reject previously accepted time-steps.
+- Make acceptance atomic under concurrent requests.
+- Preserve the existing permitted clock-skew policy unless a technically justified change is required.
+- Add tests for duplicate and concurrent TOTP submissions.
+
+Do not store plaintext TOTP codes.
+
+## 10.5 Rate limiting
+
+Existing in-memory rate limiting may not be shared across multiple backend instances.
+
+For this phase:
+
+- Preserve existing protections.
+- Do not remove or weaken rate limits.
+- Document the multi-instance limitation.
+- Do not introduce Redis or another infrastructure dependency unless genuinely required and explicitly justified.
+
+## 10.6 Session cleanup
+
+Do not create a background job that assumes an unverified scheduler or production runtime.
+
+If expired-session cleanup is implemented, make it safe, bounded and operationally explicit.
+
+Otherwise, document it as a remaining operational requirement.
+
+---
+
+# 11. BACKEND API IMPLEMENTATION
+
+Implement the minimum APIs required by the dashboard.
+
+Follow the existing API versioning and response conventions.
+
+Suggested resource groups:
+
+### Authentication and current administrator
+
+- Existing authentication endpoints.
+- Existing current-user/session endpoint.
+- Existing logout and CSRF endpoints.
+
+### Admin users
+
+- List administrators.
+- Retrieve administrator details.
+- Create/invite administrator through an approved workflow.
+- Update supported profile/status fields.
+- Assign/remove roles.
+- Revoke sessions.
+
+### Roles and permissions
+
+- List roles.
+- Retrieve role details.
+- List permissions.
+- Retrieve role-permission mappings.
+- Update authorized mappings where supported.
+
+### Sessions
+
+- List authorized active sessions.
+- Revoke individual sessions.
+- Revoke administrator sessions.
+
+### Audit logs
+
+- List audit records.
+- Retrieve an authorized audit record.
+
+Use appropriate HTTP methods and status codes.
+
+The backend CORS configuration may require additional methods for legitimate CRUD operations. Modify the allowlist only for methods actually required by implemented endpoints.
+
+### API security requirements
+
+Every endpoint must have:
+
+- Authentication where required.
+- Explicit server-side permission enforcement.
+- Zod request validation.
+- Safe response schemas.
+- Parameterized database queries.
+- Pagination limits.
+- Consistent error handling.
+- Appropriate rate limiting.
+- Audit logging for sensitive mutations.
+- No secret or unnecessary PII leakage.
+
+Do not trust user IDs, roles or permissions supplied by the frontend.
+
+---
+
+# 12. DATABASE AND MIGRATION REQUIREMENTS
+
+Reuse existing Drizzle schemas and migration conventions.
+
+If new columns or tables are necessary:
+
+1. Add explicit schema changes.
+2. Generate or write a proper migration.
+3. Keep migrations deterministic.
+4. Do not automatically execute production migrations.
+5. Preserve existing records.
+6. Add appropriate indexes and constraints.
+7. Use transactions where required.
+8. Ensure migration rollback or recovery implications are documented.
+
+Do not modify existing audit immutability protections casually.
+
+Do not create duplicate administrator, role, permission or session tables.
+
+Do not use Firestore for business or administrative records.
+
+### Live infrastructure verification
+
+Attempt live PostgreSQL and Firebase verification only when valid credentials and runtime configuration are actually available.
+
+If credentials are absent:
+
+- Continue implementing and testing the code.
+- Do not fabricate successful connection results.
+- Clearly label live database and Firebase verification as NOT VERIFIED.
+- Provide the exact environment requirements for later verification.
+
+---
+
+# 13. FRONTEND-BACKEND INTEGRATION
+
+Connect the Admin Dashboard to real APIs.
+
+Requirements:
+
+- Centralized API client.
+- Correct API base URL configuration.
+- Secure cookie-based session requests.
+- CSRF handling for state-changing requests.
+- Consistent error parsing.
+- Request loading states.
+- Empty states.
+- Retry behavior where safe.
+- Session-expiry handling.
+- No hardcoded dummy administrator records.
+- No mock data in production paths.
+
+If Vite development proxy configuration is required, implement it consistently with the existing project.
+
+Do not expose backend-only environment variables through frontend build configuration.
+
+---
+
+# 14. TESTING REQUIREMENTS
+
+Add meaningful automated tests for the implemented functionality.
+
+Use the existing Vitest setup and testing conventions.
+
+### Backend tests
+
+Cover at least:
+
+1. Unauthenticated access is rejected.
+2. Authenticated access succeeds where authorized.
+3. Unauthorized roles are denied.
+4. Admin user listing enforces permissions.
+5. Unauthorized role assignment is rejected.
+6. Last active OWNER protection works.
+7. Session revocation invalidates the session.
+8. Audit log listing is permission-protected.
+9. Audit logs cannot be edited or deleted through application APIs.
+10. Sensitive fields are excluded from responses.
+11. Invalid request payloads are rejected.
+12. MFA confirmation rollback behavior is correct.
+13. Recovery-code consumption is atomic.
+14. Firebase login persistence is consistent.
+15. TOTP replay is rejected.
+16. Concurrent TOTP replay attempts cannot both succeed.
+17. Rate limiting remains active on sensitive endpoints.
+
+### Frontend tests
+
+Cover:
+
+- Protected route behavior.
+- Unauthenticated redirect.
+- Unauthorized access state.
+- Dashboard loading/error/empty states.
+- Admin user listing.
+- Role/permission rendering.
+- Session revocation confirmation.
+- Audit log filters.
+- Logout behavior.
+
+Use mocks for isolated unit tests, but do not present mocked tests as proof of live PostgreSQL or Firebase integration.
+
+### Required checks
+
+Run:
+
+- Frontend TypeScript check.
+- Backend strict TypeScript check.
+- Existing automated test suite.
+- New automated tests.
+- Production frontend build.
+- Backend build or equivalent compilation check.
+- Relevant API smoke tests.
+- Focused security regression tests.
+
+Fix regressions introduced by this phase before declaring completion.
+
+Do not weaken compiler settings or remove tests to obtain a passing result.
+
+---
+
+# 15. IMPLEMENTATION BOUNDARIES
+
+The following are explicitly OUT OF SCOPE for A1.5:
+
+- Full CMS implementation.
+- Course database migration and complete course management.
+- CRM and lead management.
+- Admissions processing.
+- Student management.
+- Finance and accounting.
+- HR and payroll.
+- Faculty and academic management.
+- Batch and attendance management.
+- Student Portal.
+- LMS implementation.
+- Assessments and certificates.
+- Partner Portal.
+- White-label materials.
+- AI tutor or AI automation services.
+- Analytics implementation.
+- Production hosting migration.
+- Full SEO implementation.
+- Comprehensive project-wide refactoring.
+- Broad legacy-file deletion.
+- Unrelated dependency upgrades.
+
+Do not begin these modules during A1.5.
+
+Do not create placeholder functionality that appears operational but is not connected to real services.
+
+---
+
+# 16. UI QUALITY AND RESPONSIVENESS
+
+The Admin Dashboard must be usable at:
+
+- Desktop: 1440px and above.
+- Laptop: 1024px–1439px.
+- Tablet: 768px–1023px.
+- Mobile: below 768px.
+
+Requirements:
+
+- Sidebar collapses appropriately.
+- Tables remain usable on narrow screens.
+- Forms do not overflow.
+- Dialogs fit mobile screens.
+- Navigation remains accessible.
+- Important security actions are clearly distinguished.
+- Destructive actions require confirmation.
+- Keyboard accessibility is maintained.
+
+Use consistent design patterns across all A1.5 screens.
+
+---
+
+# 17. IMPLEMENTATION SEQUENCE
+
+Follow this order to minimize integration risk.
+
+**Step 1 — Repository inspection and scoped implementation map**
+
+Understand existing code and identify required files.
+
+**Step 2 — Security consistency corrections**
+
+Implement and test MFA atomicity, recovery-code consumption, Firebase login consistency and TOTP replay prevention.
+
+**Step 3 — Backend API layer**
+
+Implement the required Admin User, Role/Permission, Session and Audit Log APIs with centralized authorization.
+
+**Step 4 — Admin Dashboard shell**
+
+Implement `/admin`, layout, navigation, authentication state and protected routing.
+
+**Step 5 — Admin management screens**
+
+Implement Users, Roles & Permissions, Active Sessions and Audit Logs.
+
+**Step 6 — Frontend/backend integration**
+
+Connect all screens to real APIs and implement loading, error, empty and confirmation states.
+
+**Step 7 — Testing and regression checks**
+
+Run the required checks and fix implementation-related failures.
+
+**Step 8 — Completion report**
+
+Report actual implementation status and unresolved dependencies.
+
+Do not silently skip a step.
+
+---
+
+# 18. FINAL COMPLETION REPORT
+
+After implementation, provide a structured report containing:
+
+### A. Implementation summary
+
+- What was implemented.
+- Which dashboard screens are functional.
+- Which existing services were reused.
+
+### B. File change report
+
+List every:
+
+- New file.
+- Modified file.
+- Database migration.
+- Test file.
+
+For each file, state its purpose.
+
+### C. Backend API report
+
+List implemented endpoints, HTTP methods, authorization requirements and functionality.
+
+### D. Security correction report
+
+Explicitly report the status of:
+
+- MFA confirmation atomicity.
+- Recovery-code atomicity.
+- Firebase login transaction consistency.
+- TOTP replay prevention.
+- Last OWNER protection.
+- Session revocation.
+- Audit immutability.
+- RBAC enforcement.
+
+### E. Test report
+
+Provide actual results for:
+
+- Frontend typecheck.
+- Backend strict typecheck.
+- Automated tests.
+- Production build.
+- Backend build.
+- API smoke tests.
+- Security regression tests.
+
+Do not report a test as passed unless it was actually executed.
+
+### F. Live infrastructure status
+
+Report separately:
+
+- PostgreSQL live connection: VERIFIED / NOT VERIFIED.
+- Migrations against live PostgreSQL: VERIFIED / NOT VERIFIED.
+- Audit database triggers: VERIFIED / NOT VERIFIED.
+- Firebase live token verification: VERIFIED / NOT VERIFIED.
+- Production HTTPS cookie behavior: VERIFIED / NOT VERIFIED.
+
+Never confuse mocked tests with live integration verification.
+
+### G. Remaining dependencies
+
+List all remaining requirements, including missing credentials, Firebase configuration, PostgreSQL access, production HTTPS/reverse proxy or external services.
+
+### H. Phase completion declaration
+
+Use one of:
+
+- COMPLETE — all in-scope implementation and required checks passed.
+- PARTIALLY COMPLETE — some in-scope items remain.
+- BLOCKED — a critical dependency prevents safe completion.
+
+Explain the reason.
+
+---
+
+# 19. FINAL EXECUTION INSTRUCTION
+
+Begin PHASE 1 — ADMIN A1.5 implementation in the existing Empower Educare project.
+
+Preserve the existing working architecture.
+
+Implement the protected Master Admin Dashboard with real authentication, server-side RBAC, PostgreSQL-backed administration, session controls and immutable audit-log visibility.
+
+Correct the specified MFA and authentication consistency risks.
+
+Do not replace PostgreSQL with Firestore.
+
+Do not fabricate functionality or verification results.
+
+Do not expand into unrelated modules.
+
+Maintain security, data integrity and backward compatibility throughout the implementation.
+
+**Start implementation now.**

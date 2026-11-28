@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /student
+Disallow: /partner
+Disallow: /login
+Disallow: /admin-login
+Disallow: /student-login
+Disallow: /partner-login
+Disallow: /verify
+
+Sitemap: https://empowereducare.com/sitemap.xml

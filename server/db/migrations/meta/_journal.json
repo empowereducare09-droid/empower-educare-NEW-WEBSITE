@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795487569141,
+      "tag": "0000_admin_a13_identity_rbac_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795488044482,
+      "tag": "0001_admin_a14_audit_logs",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795488045987,
+      "tag": "0002_admin_a14_audit_logs_append_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795490640000,
+      "tag": "0003_admin_a15_totp_replay_protection",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795491600000,
+      "tag": "0004_phase2_courses_cms_rbac",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795578000000,
+      "tag": "0005_phase3_crm_admissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795581600000,
+      "tag": "0006_phase3_crm_rbac_role_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795585200000,
+      "tag": "0007_phase4_students_finance",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795588800000,
+      "tag": "0008_phase5_academics_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795592400000,
+      "tag": "0009_phase6_student_lms",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795596000000,
+      "tag": "0010_phase7_bank_ledger_and_safe_edits",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795599600000,
+      "tag": "0011_phase8_lms_drm_vault",
+      "breakpoints": true
+    }
+  ]
+}
